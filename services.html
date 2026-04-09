@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services – Godfrey Logistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #1a2e45;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --white: #ffffff;
+  --off-white: #f4f5f7;
+  --light-gray: #e8eaed;
+  --mid-gray: #8a9ab0;
+  --text: #1e2a3a;
+  --text-light: #546478;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+  --transition: 0.3s ease;
+  --shadow: 0 8px 40px rgba(13,27,42,0.12);
+  --shadow-card: 0 4px 24px rgba(13,27,42,0.09);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--text); background: var(--white); line-height: 1.7; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container { max-width: 1260px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 6rem 0; }
+
+.section-eyebrow { font-family: var(--font-condensed); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+.section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: var(--navy); line-height: 1.15; margin-bottom: 1.2rem; }
+.section-header.center { text-align: center; margin-bottom: 3.5rem; }
+.section-header.center .section-title { margin: 0 auto 1rem; max-width: 600px; }
+
+.btn-primary { display: inline-block; background: var(--navy); color: var(--white); padding: 0.85rem 2.2rem; font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em; border: 2px solid var(--navy); transition: var(--transition); }
+.btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+/* ---- TOPBAR ---- */
+.topbar { background: var(--white); color: var(--text); padding: 0.6rem 0; font-size: 0.82rem; border-bottom: 1px solid var(--light-gray); }
+.topbar-inner { max-width: 1260px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.topbar-links { display: flex; gap: 0.6rem; }
+.topbar-links a { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.8rem; transition: var(--transition); }
+.topbar-links a:hover { background: var(--gold); }
+.topbar-contacts { display: flex; gap: 1rem; }
+.topbar-contact-item { display: flex; align-items: center; gap: 0.7rem; }
+.topbar-contact-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.85rem; flex-shrink: 0; }
+.topbar-contact-text { display: flex; flex-direction: column; line-height: 1.3; }
+.topbar-contact-text strong { font-weight: 700; font-size: 0.82rem; color: var(--navy); font-family: var(--font-condensed); letter-spacing: 0.03em; }
+.topbar-contact-text span { font-size: 0.78rem; color: var(--text-light); }
+
+/* ---- NAVBAR ---- */
+.navbar { position: sticky; top: 0; z-index: 1000; background: var(--white); box-shadow: 0 2px 20px rgba(13,27,42,0.1); transition: var(--transition); }
+.nav-inner { max-width: 1260px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; gap: 2rem; height: 75px; }
+.nav-logo { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; flex-shrink: 0; }
+.logo-icon { width: 44px; height: 44px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem; }
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-main { font-family: var(--font-condensed); font-size: 1.2rem; font-weight: 800; color: var(--navy); letter-spacing: 0.05em; }
+.logo-sub { font-family: var(--font-condensed); font-size: 0.65rem; font-weight: 600; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; }
+.nav-links { display: flex; align-items: center; gap: 0.2rem; margin-left: auto; }
+.nav-link { font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; color: var(--text); padding: 0.5rem 0.9rem; position: relative; transition: var(--transition); white-space: nowrap; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0.9rem; width: 0; height: 2px; background: var(--navy); transition: var(--transition); }
+.nav-link:hover::after, .nav-link.active::after { width: calc(100% - 1.8rem); }
+.nav-link:hover, .nav-link.active { color: var(--navy); }
+.dropdown { position: relative; }
+.dropdown-toggle { cursor: pointer; display: flex; align-items: center; gap: 0.3rem; }
+.dropdown-toggle .fa-chevron-down { font-size: 0.65rem; transition: var(--transition); }
+.dropdown:hover .fa-chevron-down { transform: rotate(180deg); }
+.dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; box-shadow: var(--shadow); padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(8px); transition: var(--transition); z-index: 100; border-top: 3px solid var(--navy); }
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu a { display: block; padding: 0.6rem 1.2rem; font-size: 0.88rem; color: var(--text); transition: var(--transition); }
+.dropdown-menu a:hover { background: var(--off-white); color: var(--navy); padding-left: 1.6rem; }
+.btn-quote { background: var(--navy); color: var(--white); padding: 0 2.5rem; font-family: var(--font-condensed); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; transition: var(--transition); flex-shrink: 0; height: 75px; display: flex; align-items: center; text-transform: uppercase; }
+.btn-quote:hover { background: var(--gold); color: var(--navy); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; flex-shrink: 0; }
+.hamburger span { width: 24px; height: 2px; background: var(--navy); transition: var(--transition); display: block; }
+
+/* ---- PAGE HERO ---- */
+.page-hero { position: relative; height: 340px; display: flex; align-items: flex-end; overflow: hidden; }
+.page-hero-bg { position: absolute; inset: 0; }
+.page-hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(13,27,42,0.9) 0%, rgba(13,27,42,0.5) 100%); }
+.page-hero-content { position: relative; z-index: 2; max-width: 1260px; width: 100%; margin: 0 auto; padding: 0 2rem 3rem; }
+.page-hero-content h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: var(--white); margin-bottom: 0.5rem; }
+.breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+.breadcrumb a { color: rgba(255,255,255,0.6); transition: var(--transition); }
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb .sep { color: var(--gold); }
+
+/* ---- SERVICES INTRO ---- */
+.services-intro { background: var(--off-white); padding: 5rem 0; }
+.services-intro .container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.services-intro img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+/* ---- SERVICES LIST ---- */
+.services-list { padding: 5rem 0; }
+
+.service-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 2px;
+  min-height: 420px;
+  overflow: hidden;
+}
+.service-item:nth-child(even) { direction: rtl; }
+.service-item:nth-child(even) > * { direction: ltr; }
+
+.service-item-img { overflow: hidden; position: relative; }
+.service-item-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+.service-item:hover .service-item-img img { transform: scale(1.04); }
+
+.service-item-text {
+  background: var(--navy);
+  padding: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.service-item-text .section-eyebrow { color: var(--gold); }
+.service-item-text h2 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: var(--white); margin-bottom: 1rem; }
+.service-item-text p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; font-size: 0.95rem; }
+.service-item-text ul { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-bottom: 2rem; }
+.service-item-text ul li { padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 0.5rem; }
+.service-item-text ul li::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+/* Get a Quote button on each service */
+.service-quote-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.85rem 2rem;
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  border: 2px solid var(--gold);
+  align-self: flex-start;
+  margin-top: auto;
+}
+.service-quote-btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+.service-quote-btn i { margin-right: 0.5rem; font-size: 0.85rem; }
+
+/* ---- CTA BANNER ---- */
+.cta-banner { position: relative; background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1600&q=80'); background-size: cover; background-position: center; padding: 5rem 0; }
+.cta-overlay { position: absolute; inset: 0; background: rgba(13,27,42,0.87); }
+.cta-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.cta-inner h2 { font-family: var(--font-display); font-size: 2rem; color: var(--white); font-weight: 900; margin-bottom: 0.5rem; }
+.cta-inner p { color: rgba(255,255,255,0.75); font-size: 1rem; }
+.btn-quote-large { background: var(--gold); color: var(--navy); padding: 1rem 2.5rem; font-family: var(--font-condensed); font-weight: 800; font-size: 1rem; letter-spacing: 0.1em; white-space: nowrap; transition: var(--transition); flex-shrink: 0; }
+.btn-quote-large:hover { background: var(--white); }
+
+/* ---- FOOTER ---- */
+.footer { background: var(--navy); color: rgba(255,255,255,0.75); padding: 5rem 0 0; }
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1.2fr 1.4fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-col p { font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.6); }
+.footer-socials { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+.footer-socials a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.8rem; transition: var(--transition); }
+.footer-socials a:hover { background: var(--gold); color: var(--navy); }
+.footer-col h4 { font-family: var(--font-condensed); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem; }
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul a { font-size: 0.88rem; color: rgba(255,255,255,0.6); transition: var(--transition); }
+.footer-col ul a:hover { color: var(--gold); padding-left: 4px; }
+.contact-list li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.88rem; color: rgba(255,255,255,0.6); margin-bottom: 0.7rem; }
+.contact-list i { color: var(--gold); margin-top: 3px; flex-shrink: 0; font-size: 0.8rem; }
+.contact-list a { color: rgba(255,255,255,0.6); transition: var(--transition); }
+.contact-list a:hover { color: var(--gold); }
+.footer-bottom { padding: 1.5rem 0; }
+.footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.4); text-align: center; }
+
+/* ---- FLOATING BUTTONS ---- */
+.floating-btns { position: fixed; bottom: 2rem; left: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; z-index: 999; }
+.float-btn { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--white); transition: var(--transition); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.float-btn.call { background: #0d1b2a; }
+.float-btn.whatsapp { background: #25D366; }
+.float-btn:hover { transform: scale(1.1); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .service-item { min-height: 360px; }
+  .service-item-text { padding: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+  .topbar-contacts { display: none; }
+  .nav-links { display: none; flex-direction: column; align-items: flex-start; gap: 0; background: var(--white); position: absolute; top: 100%; left: 0; right: 0; box-shadow: var(--shadow); padding: 1rem 0; }
+  .nav-links.open { display: flex; }
+  .nav-link { width: 100%; padding: 0.8rem 1.5rem; border-bottom: 1px solid var(--light-gray); }
+  .nav-link::after { display: none; }
+  .dropdown-menu { position: static; box-shadow: none; opacity: 1; visibility: visible; transform: none; border-top: none; padding: 0; display: none; }
+  .dropdown.open .dropdown-menu { display: block; }
+  .dropdown-menu a { padding-left: 2.5rem; }
+  .hamburger { display: flex; }
+  .btn-quote { display: none; }
+  .navbar { position: relative; }
+  .nav-inner { position: relative; }
+
+  .services-intro .container { grid-template-columns: 1fr; gap: 2.5rem; }
+  .service-item { grid-template-columns: 1fr; min-height: auto; direction: ltr !important; }
+  .service-item:nth-child(even) { direction: ltr; }
+  .service-item-img { height: 240px; }
+  .service-item-text { padding: 2rem; }
+  .cta-inner { flex-direction: column; text-align: center; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .page-hero { height: 260px; }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 3.5rem 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/27627476413" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div class="topbar-contacts">
+      <div class="topbar-contact-item">
+        <div class="topbar-contact-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="topbar-contact-text">
+          <strong>Let's Have A Talk</strong>
+          <span>062 747 6413</span>
+        </div>
+      </div>
+      <div class="topbar-contact-item">
+        <div class="topbar-contact-icon"><i class="fas fa-clock"></i></div>
+        <div class="topbar-contact-text">
+          <strong>Our Business Hours</strong>
+          <span>Mon–Sat: 7AM – 7PM</span>
+        </div>
+      </div>
+      <div class="topbar-contact-item">
+        <div class="topbar-contact-icon"><i class="fas fa-envelope"></i></div>
+        <div class="topbar-contact-text">
+          <strong>Email Us Now</strong>
+          <span>godfreymlambos@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><i class="fas fa-truck-moving"></i></div>
+      <div class="logo-text"><span class="logo-main">GODFREY</span><span class="logo-sub">LOGISTICS</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <div class="dropdown">
+        <a href="services.html" class="nav-link dropdown-toggle active">Services <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="services.html#local">Local Moves</a>
+          <a href="services.html#longdistance">Long Distance</a>
+          <a href="services.html#packing">Expert Packing</a>
+          <a href="services.html#furniture">Furniture Moves</a>
+          <a href="services.html#cleaning">Cleaning Services</a>
+          <a href="services.html#transport">Transport Services</a>
+        </div>
+      </div>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <a href="contact.html" class="btn-quote">REQUEST A QUOTE</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg">
+    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80" alt="Our Services">
+    <div class="page-hero-overlay"></div>
+  </div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Services</span></div>
+    <h1>Our Services</h1>
+  </div>
+</div>
+
+<section class="services-intro">
+  <div class="container">
+    <div>
+      <p class="section-eyebrow">What We Offer</p>
+      <h2 class="section-title">Explore Our Full Range of Logistics &amp; Moving Services</h2>
+      <p style="color:var(--text-light);margin-bottom:1.5rem;">From residential moves to commercial transport across South Africa, our wide range of services ensures complete solutions for every logistical need. Each service is delivered with the same professionalism, care, and expertise.</p>
+      <a href="contact.html" class="btn-primary">Request a Free Quote</a>
+    </div>
+    <div><img src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=700&q=80" alt="Professional movers"></div>
+  </div>
+</section>
+
+<section class="services-list">
+
+  <!-- Service 01: Local Moves -->
+  <div class="service-item" id="local">
+    <div class="service-item-img"><img src="moving.webp" alt="Local Moves Cape Town"></div>
+    <div class="service-item-text">
+      <p class="section-eyebrow">Service 01</p>
+      <h2>Local Moves</h2>
+      <p>Seamless, stress-free relocations within Cape Town and surrounding areas. Our experienced local moving team handles every detail so you can focus on settling in.</p>
+      <ul>
+        <li>Same-day and scheduled moves available</li>
+        <li>Residential and apartment moves</li>
+        <li>Careful loading and unloading</li>
+        <li>Furniture assembly &amp; placement</li>
+        <li>Fully equipped moving vehicles</li>
+      </ul>
+      <a href="contact.html?service=local" class="service-quote-btn"><i class="fas fa-arrow-right"></i>Get A Free Quote</a>
+    </div>
+  </div>
+
+  <!-- Service 02: Long Distance -->
+  <div class="service-item" id="longdistance">
+    <div class="service-item-img"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80" alt="Long Distance Moves"></div>
+    <div class="service-item-text">
+      <p class="section-eyebrow">Service 02</p>
+      <h2>Long Distance Moves</h2>
+      <p>We haul your belongings safely across provinces with full tracking, careful handling, and guaranteed timely delivery. Whether Johannesburg, Durban, or anywhere in South Africa.</p>
+      <ul>
+        <li>Cross-province relocations</li>
+        <li>Secure wrapping and protection</li>
+        <li>Real-time shipment tracking</li>
+        <li>Scheduled delivery windows</li>
+        <li>Insurance options available</li>
+      </ul>
+      <a href="contact.html?service=longdistance" class="service-quote-btn"><i class="fas fa-arrow-right"></i>Get A Free Quote</a>
+    </div>
+  </div>
+
+  <!-- Service 03: Expert Packing -->
+  <div class="service-item" id="packing">
+    <div class="service-item-img"><img src="packing.jpeg" alt="Expert Packing"></div>
+    <div class="service-item-text">
+      <p class="section-eyebrow">Service 03</p>
+      <h2>Expert Packing Services</h2>
+      <p>Our professional packing team uses industry-grade materials to protect your most valuable possessions. We take the stress out of packing so nothing gets broken, lost, or mishandled.</p>
+      <ul>
+        <li>Full-home or partial packing</li>
+        <li>Premium boxes and wrapping materials</li>
+        <li>Fragile item specialists</li>
+        <li>Artwork, antiques &amp; electronics packing</li>
+        <li>Labelling and inventory system</li>
+      </ul>
+      <a href="contact.html?service=packing" class="service-quote-btn"><i class="fas fa-arrow-right"></i>Get A Free Quote</a>
+    </div>
+  </div>
+
+  <!-- Service 04: Furniture Moves -->
+  <div class="service-item" id="furniture">
+    <div class="service-item-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="Furniture Moves"></div>
+    <div class="service-item-text">
+      <p class="section-eyebrow">Service 04</p>
+      <h2>Furniture Moves</h2>
+      <p>Whether rearranging a single room or relocating an entire office, our furniture moving team handles every piece with care. Heavy items, flat-pack assembly, and delicate pieces handled with expertise.</p>
+      <ul>
+        <li>Sofas, beds, wardrobes &amp; dining sets</li>
+        <li>Office desks and corporate furniture</li>
+        <li>Safe staircase and narrow-passage moves</li>
+        <li>Disassembly and reassembly</li>
+        <li>Protective covers and padding included</li>
+      </ul>
+      <a href="contact.html?service=furniture" class="service-quote-btn"><i class="fas fa-arrow-right"></i>Get A Free Quote</a>
+    </div>
+  </div>
+
+  <!-- Service 05: Cleaning -->
+  <div class="service-item" id="cleaning">
+    <div class="service-item-img"><img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=800&q=80" alt="Cleaning Services"></div>
+    <div class="service-item-text">
+      <p class="section-eyebrow">Service 05</p>
+      <h2>Cleaning Services</h2>
+      <p>After every move, you deserve a spotless space to begin your new chapter. Our professional cleaning crew handles end-of-tenancy cleans, pre-occupation deep cleans, and ongoing maintenance cleaning.</p>
+      <ul>
+        <li>End-of-tenancy &amp; pre-occupation cleans</li>
+        <li>Deep kitchen and bathroom cleaning</li>
+        <li>Window, floor, and carpet cleaning</li>
+        <li>Waste removal and rubbish disposal</li>
+        <li>Commercial and residential properties</li>
+      </ul>
+      <a href="contact.html?service=cleaning" class="service-quote-btn"><i class="fas fa-arrow-right"></i>Get A Free Quote</a>
+    </div>
+  </div>
+
+  <!-- Service 06: Transport -->
+  <div class="service-item" id="transport">
+    <div class="service-item-img"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80" alt="Transport Services"></div>
+    <div class="service-item-text">
+      <p class="section-eyebrow">Service 06</p>
+      <h2>Transport Services</h2>
+      <p>Need goods delivered or transported across Cape Town or beyond? Our transport service offers reliable freight and goods delivery for businesses and individuals with flexible scheduling.</p>
+      <ul>
+        <li>Freight and cargo transport</li>
+        <li>Business-to-business delivery</li>
+        <li>Single item and bulk consignments</li>
+        <li>Scheduled and urgent delivery options</li>
+        <li>Nationwide coverage across South Africa</li>
+      </ul>
+      <a href="contact.html?service=transport" class="service-quote-btn"><i class="fas fa-arrow-right"></i>Get A Free Quote</a>
+    </div>
+  </div>
+
+</section>
+
+<section class="cta-banner">
+  <div class="cta-overlay"></div>
+  <div class="container cta-inner">
+    <div><h2>Ready to Make Your Move?</h2><p>Drop us a message and we'll respond to all enquiries within 24 hours on business days.</p></div>
+    <a href="contact.html" class="btn-quote-large">Get A Free Quote</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <div class="nav-logo" style="margin-bottom:1rem;">
+        <div class="logo-icon"><i class="fas fa-truck-moving"></i></div>
+        <div class="logo-text"><span class="logo-main">GODFREY</span><span class="logo-sub">LOGISTICS</span></div>
+      </div>
+      <p>Cape Town's trusted moving and transport specialists. We move your world with precision and care.</p>
+      <div class="footer-socials">
+        <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/27627476413"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="services.html#local">Local Moves</a></li>
+        <li><a href="services.html#longdistance">Long Distance Moves</a></li>
+        <li><a href="services.html#packing">Expert Packing</a></li>
+        <li><a href="services.html#furniture">Furniture Moves</a></li>
+        <li><a href="services.html#cleaning">Cleaning Services</a></li>
+        <li><a href="services.html#transport">Transport Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul class="contact-list">
+        <li><i class="fas fa-phone-alt"></i><a href="tel:0627476413">062 747 6413</a></li>
+        <li><i class="fas fa-phone-alt"></i><a href="tel:0725862815">072 586 2815</a></li>
+        <li><i class="fas fa-envelope"></i><a href="mailto:godfreymlambos@gmail.com">godfreymlambos@gmail.com</a></li>
+        <li><i class="fas fa-map-marker-alt"></i><span>Cape Town, South Africa</span></li>
+        <li><i class="fas fa-clock"></i><span>Mon–Sat: 7AM – 7PM</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2025 Godfrey Logistics. All Rights Reserved.</p></div></div>
+</footer>
+
+<div class="floating-btns">
+  <a href="tel:0627476413" class="float-btn call"><i class="fas fa-phone-alt"></i></a>
+  <a href="https://wa.me/27627476413" class="float-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => { navLinks.classList.toggle('open'); });
+    navLinks.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) { e.preventDefault(); toggle.closest('.dropdown').classList.toggle('open'); }
+      });
+    });
+  }
+
+  const navbar = document.getElementById('navbar');
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      navbar.style.boxShadow = window.scrollY > 30 ? '0 4px 30px rgba(13,27,42,0.15)' : '0 2px 20px rgba(13,27,42,0.1)';
+    });
+  }
+});
+</script>
+</body>
+</html>

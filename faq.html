@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ – Godfrey Logistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #1a2e45;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --white: #ffffff;
+  --off-white: #f4f5f7;
+  --light-gray: #e8eaed;
+  --mid-gray: #8a9ab0;
+  --text: #1e2a3a;
+  --text-light: #546478;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+  --transition: 0.3s ease;
+  --shadow: 0 8px 40px rgba(13,27,42,0.12);
+  --shadow-card: 0 4px 24px rgba(13,27,42,0.09);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--text); background: var(--white); line-height: 1.7; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container { max-width: 1260px; margin: 0 auto; padding: 0 2rem; }
+
+.section-eyebrow { font-family: var(--font-condensed); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+.section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: var(--navy); line-height: 1.15; margin-bottom: 1.2rem; }
+
+.btn-primary { display: inline-block; background: var(--navy); color: var(--white); padding: 0.85rem 2.2rem; font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em; border: 2px solid var(--navy); transition: var(--transition); }
+.btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+/* ---- TOPBAR ---- */
+.topbar { background: var(--white); color: var(--text); padding: 0.6rem 0; font-size: 0.82rem; border-bottom: 1px solid var(--light-gray); }
+.topbar-inner { max-width: 1260px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.topbar-links { display: flex; gap: 0.6rem; }
+.topbar-links a { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.8rem; transition: var(--transition); }
+.topbar-links a:hover { background: var(--gold); }
+.topbar-contacts { display: flex; gap: 1rem; }
+.topbar-contact-item { display: flex; align-items: center; gap: 0.7rem; }
+.topbar-contact-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.85rem; flex-shrink: 0; }
+.topbar-contact-text { display: flex; flex-direction: column; line-height: 1.3; }
+.topbar-contact-text strong { font-weight: 700; font-size: 0.82rem; color: var(--navy); font-family: var(--font-condensed); letter-spacing: 0.03em; }
+.topbar-contact-text span { font-size: 0.78rem; color: var(--text-light); }
+
+/* ---- NAVBAR ---- */
+.navbar { position: sticky; top: 0; z-index: 1000; background: var(--white); box-shadow: 0 2px 20px rgba(13,27,42,0.1); transition: var(--transition); }
+.nav-inner { max-width: 1260px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; gap: 2rem; height: 75px; }
+.nav-logo { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; flex-shrink: 0; }
+.logo-icon { width: 44px; height: 44px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.1rem; }
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-main { font-family: var(--font-condensed); font-size: 1.2rem; font-weight: 800; color: var(--navy); letter-spacing: 0.05em; }
+.logo-sub { font-family: var(--font-condensed); font-size: 0.65rem; font-weight: 600; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; }
+.nav-links { display: flex; align-items: center; gap: 0.2rem; margin-left: auto; }
+.nav-link { font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; color: var(--text); padding: 0.5rem 0.9rem; position: relative; transition: var(--transition); white-space: nowrap; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0.9rem; width: 0; height: 2px; background: var(--navy); transition: var(--transition); }
+.nav-link:hover::after, .nav-link.active::after { width: calc(100% - 1.8rem); }
+.nav-link:hover, .nav-link.active { color: var(--navy); }
+.dropdown { position: relative; }
+.dropdown-toggle { cursor: pointer; display: flex; align-items: center; gap: 0.3rem; }
+.dropdown-toggle .fa-chevron-down { font-size: 0.65rem; transition: var(--transition); }
+.dropdown:hover .fa-chevron-down { transform: rotate(180deg); }
+.dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; box-shadow: var(--shadow); padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(8px); transition: var(--transition); z-index: 100; border-top: 3px solid var(--navy); }
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu a { display: block; padding: 0.6rem 1.2rem; font-size: 0.88rem; color: var(--text); transition: var(--transition); }
+.dropdown-menu a:hover { background: var(--off-white); color: var(--navy); padding-left: 1.6rem; }
+.btn-quote { background: var(--navy); color: var(--white); padding: 0 2.5rem; font-family: var(--font-condensed); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; transition: var(--transition); flex-shrink: 0; height: 75px; display: flex; align-items: center; text-transform: uppercase; }
+.btn-quote:hover { background: var(--gold); color: var(--navy); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; flex-shrink: 0; }
+.hamburger span { width: 24px; height: 2px; background: var(--navy); transition: var(--transition); display: block; }
+
+/* ---- PAGE HERO ---- */
+.page-hero { position: relative; height: 340px; display: flex; align-items: flex-end; overflow: hidden; }
+.page-hero-bg { position: absolute; inset: 0; }
+.page-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(13,27,42,0.92) 0%, rgba(13,27,42,0.55) 100%); }
+.page-hero-content { position: relative; z-index: 2; max-width: 1260px; width: 100%; margin: 0 auto; padding: 0 2rem 3rem; }
+.page-hero-content h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: var(--white); margin-bottom: 0.5rem; }
+.breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+.breadcrumb a { color: rgba(255,255,255,0.6); transition: var(--transition); }
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb .sep { color: var(--gold); }
+
+/* ============================================
+   FAQ SECTION
+   ============================================ */
+.faq-section { padding: 6rem 0; background: var(--white); }
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+/* Left sticky panel */
+.faq-sidebar {
+  position: sticky;
+  top: 100px;
+}
+.faq-sidebar .section-title { margin-bottom: 1rem; }
+.faq-sidebar p { color: var(--text-light); font-size: 0.97rem; line-height: 1.75; margin-bottom: 2rem; }
+
+/* Category filter pills */
+.faq-categories { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 2.5rem; }
+.faq-cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--off-white);
+  border: 1.5px solid transparent;
+  color: var(--text-light);
+  font-family: var(--font-condensed);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+  width: 100%;
+}
+.faq-cat-btn i { font-size: 0.85rem; color: var(--mid-gray); transition: var(--transition); width: 16px; text-align: center; }
+.faq-cat-btn:hover { background: var(--white); border-color: var(--light-gray); color: var(--navy); }
+.faq-cat-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.faq-cat-btn.active i { color: var(--gold); }
+
+/* Contact nudge box */
+.faq-contact-box {
+  background: var(--navy);
+  padding: 1.8rem;
+}
+.faq-contact-box h4 {
+  font-family: var(--font-condensed);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.03em;
+}
+.faq-contact-box p { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 1.2rem; line-height: 1.6; }
+.faq-contact-box a {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+.faq-contact-box a:hover { background: var(--white); }
+
+/* Right: accordion groups */
+.faq-groups { display: flex; flex-direction: column; gap: 3rem; }
+
+.faq-group { display: none; }
+.faq-group.active { display: block; }
+
+.faq-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.faq-group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--light-gray);
+}
+
+/* Accordion item */
+.faq-item {
+  border-bottom: 1px solid var(--light-gray);
+}
+.faq-item:first-of-type { border-top: 1px solid var(--light-gray); }
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.3rem 0;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition);
+}
+.faq-question h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.45;
+  transition: var(--transition);
+}
+.faq-question:hover h3 { color: var(--gold); }
+
+.faq-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--light-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-size: 0.75rem;
+  transition: var(--transition);
+}
+.faq-item.open .faq-icon {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--gold);
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.faq-item.open .faq-answer { max-height: 600px; }
+
+.faq-answer-inner {
+  padding-bottom: 1.5rem;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.faq-answer-inner a { color: var(--navy); font-weight: 600; border-bottom: 1px solid var(--gold); transition: var(--transition); }
+.faq-answer-inner a:hover { color: var(--gold); }
+.faq-answer-inner ul { margin-top: 0.7rem; padding-left: 0; }
+.faq-answer-inner ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.93rem;
+}
+.faq-answer-inner ul li::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.55rem;
+}
+
+/* ============================================
+   STATS STRIP
+   ============================================ */
+.stats-strip { background: var(--navy); padding: 4rem 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.stat-item {
+  text-align: center;
+  padding: 1.5rem 2rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.stat-item:last-child { border-right: none; }
+.stat-item strong { display: block; font-family: var(--font-display); font-size: 2.4rem; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 0.4rem; }
+.stat-item span { font-size: 0.8rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ---- CTA BANNER ---- */
+.cta-banner { position: relative; background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1600&q=80'); background-size: cover; background-position: center; padding: 5rem 0; }
+.cta-overlay { position: absolute; inset: 0; background: rgba(13,27,42,0.87); }
+.cta-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.cta-inner h2 { font-family: var(--font-display); font-size: 2rem; color: var(--white); font-weight: 900; margin-bottom: 0.5rem; }
+.cta-inner p { color: rgba(255,255,255,0.75); font-size: 1rem; }
+.btn-quote-large { background: var(--gold); color: var(--navy); padding: 1rem 2.5rem; font-family: var(--font-condensed); font-weight: 800; font-size: 1rem; letter-spacing: 0.1em; white-space: nowrap; transition: var(--transition); flex-shrink: 0; }
+.btn-quote-large:hover { background: var(--white); }
+
+/* ---- FOOTER ---- */
+.footer { background: var(--navy); color: rgba(255,255,255,0.75); padding: 5rem 0 0; }
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1.2fr 1.4fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-col p { font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.6); }
+.footer-socials { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+.footer-socials a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.8rem; transition: var(--transition); }
+.footer-socials a:hover { background: var(--gold); color: var(--navy); }
+.footer-col h4 { font-family: var(--font-condensed); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem; }
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul a { font-size: 0.88rem; color: rgba(255,255,255,0.6); transition: var(--transition); }
+.footer-col ul a:hover { color: var(--gold); padding-left: 4px; }
+.contact-list li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.88rem; color: rgba(255,255,255,0.6); margin-bottom: 0.7rem; }
+.contact-list i { color: var(--gold); margin-top: 3px; flex-shrink: 0; font-size: 0.8rem; }
+.contact-list a { color: rgba(255,255,255,0.6); transition: var(--transition); }
+.contact-list a:hover { color: var(--gold); }
+.footer-bottom { padding: 1.5rem 0; }
+.footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.4); text-align: center; }
+
+/* ---- FLOATING BUTTONS ---- */
+.floating-btns { position: fixed; bottom: 2rem; left: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; z-index: 999; }
+.float-btn { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--white); transition: var(--transition); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.float-btn.call { background: #0d1b2a; }
+.float-btn.whatsapp { background: #25D366; }
+.float-btn:hover { transform: scale(1.1); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .faq-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .faq-sidebar { position: static; }
+  .faq-categories { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
+  .faq-cat-btn { width: auto; flex: 0 0 auto; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .stat-item:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.08); }
+}
+
+@media (max-width: 768px) {
+  .topbar-contacts { display: none; }
+  .nav-links { display: none; flex-direction: column; align-items: flex-start; gap: 0; background: var(--white); position: absolute; top: 100%; left: 0; right: 0; box-shadow: var(--shadow); padding: 1rem 0; }
+  .nav-links.open { display: flex; }
+  .nav-link { width: 100%; padding: 0.8rem 1.5rem; border-bottom: 1px solid var(--light-gray); }
+  .nav-link::after { display: none; }
+  .dropdown-menu { position: static; box-shadow: none; opacity: 1; visibility: visible; transform: none; border-top: none; padding: 0; display: none; }
+  .dropdown.open .dropdown-menu { display: block; }
+  .dropdown-menu a { padding-left: 2.5rem; }
+  .hamburger { display: flex; }
+  .btn-quote { display: none; }
+  .navbar { position: relative; }
+  .nav-inner { position: relative; }
+  .page-hero { height: 260px; }
+  .faq-section { padding: 3.5rem 0; }
+  .cta-inner { flex-direction: column; text-align: center; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .stat-item:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/27627476413" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div class="topbar-contacts">
+      <div class="topbar-contact-item">
+        <div class="topbar-contact-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="topbar-contact-text"><strong>Let's Have A Talk</strong><span>062 747 6413</span></div>
+      </div>
+      <div class="topbar-contact-item">
+        <div class="topbar-contact-icon"><i class="fas fa-clock"></i></div>
+        <div class="topbar-contact-text"><strong>Our Business Hours</strong><span>Mon–Sat: 7AM – 7PM</span></div>
+      </div>
+      <div class="topbar-contact-item">
+        <div class="topbar-contact-icon"><i class="fas fa-envelope"></i></div>
+        <div class="topbar-contact-text"><strong>Email Us Now</strong><span>godfreymlambos@gmail.com</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><i class="fas fa-truck-moving"></i></div>
+      <div class="logo-text"><span class="logo-main">GODFREY</span><span class="logo-sub">LOGISTICS</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <div class="dropdown">
+        <a href="services.html" class="nav-link dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="services.html#local">Local Moves</a>
+          <a href="services.html#longdistance">Long Distance</a>
+          <a href="services.html#packing">Expert Packing</a>
+          <a href="services.html#furniture">Furniture Moves</a>
+          <a href="services.html#cleaning">Cleaning Services</a>
+          <a href="services.html#transport">Transport Services</a>
+        </div>
+      </div>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="faq.html" class="nav-link active">FAQ</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <a href="contact.html" class="btn-quote">REQUEST A QUOTE</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg">
+    <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=1600&q=80" alt="Godfrey Logistics FAQ">
+    <div class="page-hero-overlay"></div>
+  </div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>FAQ</span></div>
+    <h1>Frequently Asked Questions</h1>
+  </div>
+</div>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+  <div class="container">
+    <div class="faq-layout">
+
+      <!-- LEFT SIDEBAR -->
+      <div class="faq-sidebar">
+        <p class="section-eyebrow">Got Questions?</p>
+        <h2 class="section-title">We've Got Answers.</h2>
+        <p>Browse by category or scroll through — everything you need to know before booking your move with Godfrey Logistics.</p>
+
+        <div class="faq-categories">
+          <button class="faq-cat-btn active" data-cat="general">
+            <i class="fas fa-info-circle"></i> General
+          </button>
+          <button class="faq-cat-btn" data-cat="booking">
+            <i class="fas fa-calendar-check"></i> Booking &amp; Quotes
+          </button>
+          <button class="faq-cat-btn" data-cat="moving">
+            <i class="fas fa-boxes"></i> Moving Day
+          </button>
+          <button class="faq-cat-btn" data-cat="pricing">
+            <i class="fas fa-tag"></i> Pricing &amp; Payment
+          </button>
+          <button class="faq-cat-btn" data-cat="services">
+            <i class="fas fa-concierge-bell"></i> Our Services
+          </button>
+        </div>
+
+        <div class="faq-contact-box">
+          <h4>Still Have Questions?</h4>
+          <p>Our team is available Mon–Sat, 7AM to 7PM. We're happy to help you plan your move.</p>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+
+      <!-- RIGHT ACCORDION -->
+      <div class="faq-groups">
+
+        <!-- GENERAL -->
+        <div class="faq-group active" id="faq-general">
+          <div class="faq-group-label"><i class="fas fa-info-circle"></i> General</div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Who is Godfrey Logistics and where do you operate?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Godfrey Logistics is a professional moving and transport company based in Cape Town, South Africa. Established in 2013, we serve clients across Cape Town and the surrounding areas, and provide long-distance moving services to all major cities nationwide — including Johannesburg, Durban, Pretoria, Port Elizabeth, and more.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Are you a licensed and insured moving company?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. Godfrey Logistics operates as a fully registered business. We take every precaution to protect your belongings throughout the move. Insurance options are available — speak to our team when requesting a quote to discuss the right cover for your move.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How long has Godfrey Logistics been in business?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We have been in operation since 2013 — over a decade of experience in moving, transport, packing, and cleaning services. In that time we have completed over 500 successful moves and maintained a 100% client satisfaction record.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What are your operating hours?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We operate Monday to Saturday, 7AM to 7PM. For enquiries outside these hours, you can send us a message via <a href="https://wa.me/27627476413" target="_blank">WhatsApp</a> or email us at <a href="mailto:godfreymlambos@gmail.com">godfreymlambos@gmail.com</a> and we will get back to you on the next business day.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOOKING & QUOTES -->
+        <div class="faq-group" id="faq-booking">
+          <div class="faq-group-label"><i class="fas fa-calendar-check"></i> Booking &amp; Quotes</div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How do I get a quote for my move?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Getting a quote is simple and completely free. You can:
+                <ul>
+                  <li>Fill in the quote form on our <a href="contact.html">Contact page</a></li>
+                  <li>Call us directly on <a href="tel:0627476413">062 747 6413</a></li>
+                  <li>Send us a WhatsApp message on <a href="https://wa.me/27627476413" target="_blank">062 747 6413</a></li>
+                  <li>Email us at <a href="mailto:godfreymlambos@gmail.com">godfreymlambos@gmail.com</a></li>
+                </ul>
+                We respond to all enquiries within 24 hours on business days.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How far in advance should I book my move?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We recommend booking at least 1–2 weeks in advance to secure your preferred date, especially during peak periods like month-end and school holidays. That said, we do accommodate last-minute and same-day moves when availability allows — so don't hesitate to reach out even at short notice.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Can I reschedule or cancel my booking?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. We understand that plans can change. Please notify us as early as possible if you need to reschedule or cancel. Contact us directly by phone or WhatsApp and our team will assist you in finding an alternative date or processing a cancellation.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Do you offer same-day moves?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We offer same-day moves subject to availability. If you have an urgent relocation need, call us on <a href="tel:0627476413">062 747 6413</a> and we will do our best to accommodate you as quickly as possible.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOVING DAY -->
+        <div class="faq-group" id="faq-moving">
+          <div class="faq-group-label"><i class="fas fa-boxes"></i> Moving Day</div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What should I do to prepare for moving day?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Here are a few things that help make moving day run smoothly:
+                <ul>
+                  <li>Disassemble large furniture items where possible</li>
+                  <li>Label all boxes clearly with room and contents</li>
+                  <li>Keep valuables, documents, and essentials with you personally</li>
+                  <li>Ensure clear access to parking for our vehicles at both locations</li>
+                  <li>Have children and pets safely managed during the move</li>
+                </ul>
+                If you have booked our packing service, our team will handle all packing for you.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Will the same team handle the full move from start to finish?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. The same crew that collects your belongings will deliver them. We believe consistency and accountability are key to a successful move — so you will always know who is handling your possessions.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What happens if something is damaged during the move?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We take extreme care with all your belongings and use protective materials throughout. In the unlikely event that damage occurs, please report it to us immediately on the day of the move. If you have opted for insurance cover, your claim will be processed through that policy. Contact our team right away and we will work with you toward a resolution.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Do you move heavy or oversized items like pianos and safes?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. Our team is experienced in handling heavy and oversized items including pianos, safes, gym equipment, and large appliances. Please let us know about these items when requesting your quote so we can allocate the right equipment and crew size.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRICING -->
+        <div class="faq-group" id="faq-pricing">
+          <div class="faq-group-label"><i class="fas fa-tag"></i> Pricing &amp; Payment</div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How is the cost of a move calculated?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Pricing depends on several factors including:
+                <ul>
+                  <li>Distance between origin and destination</li>
+                  <li>Volume and weight of items to be moved</li>
+                  <li>Number of crew members required</li>
+                  <li>Access conditions at both addresses (stairs, lifts, distance from vehicle)</li>
+                  <li>Additional services such as packing, disassembly, or cleaning</li>
+                </ul>
+                We provide a transparent, itemised quote with no hidden fees. Contact us for your free quote.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What payment methods do you accept?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We accept bank transfers (EFT) and cash payments. Please confirm your payment method when booking. Payment details will be provided on your invoice.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Do I pay a deposit upfront?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                For certain bookings, especially long-distance moves, a deposit may be required to secure your date. Our team will advise you on this during the quote process. The remaining balance is settled on or before the day of your move.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Are there any hidden charges I should know about?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                No. We believe in complete transparency. Your quote will clearly state all costs. The only time additional charges may apply is if the scope of your move changes significantly on the day — for example, if there are substantially more items than quoted. We will always communicate this with you before proceeding.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OUR SERVICES -->
+        <div class="faq-group" id="faq-services">
+          <div class="faq-group-label"><i class="fas fa-concierge-bell"></i> Our Services</div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Do you provide packing materials and boxes?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. When you book our Expert Packing service, we bring all necessary materials — boxes, bubble wrap, packing tape, protective covers, and labelling. We use industry-grade materials to keep your items safe, including fragile items, artwork, and electronics.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Do you offer cleaning services separately from moving?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. Our cleaning service is available as a standalone booking or as an add-on to your move. We handle end-of-tenancy cleans, pre-occupation deep cleans, and ongoing maintenance cleaning for both residential and commercial properties. <a href="services.html#cleaning">Learn more about our cleaning service.</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Can you move just a few items or a single piece of furniture?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Absolutely. We handle moves of all sizes — from a single sofa or appliance to a full household or commercial relocation. No job is too small. <a href="contact.html">Get in touch</a> and we'll tailor a solution to your exact needs.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Do you offer storage solutions?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                At this stage, storage is not a service we offer directly. However, if you need a short-term holding solution between moves, we can advise and in some cases coordinate with trusted storage partners. Speak to our team for more information.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Do you move offices and businesses as well as homes?</h3>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. We relocate offices, retail spaces, and businesses of all sizes. We understand that business moves need to be fast and minimise downtime. Our team can work during evenings or weekends to suit your schedule. <a href="contact.html">Request a commercial quote.</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end faq-groups -->
+    </div><!-- end faq-layout -->
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><strong>500+</strong><span>Moves Completed</span></div>
+      <div class="stat-item"><strong>10+</strong><span>Years Experience</span></div>
+      <div class="stat-item"><strong>100%</strong><span>Satisfaction Rate</span></div>
+      <div class="stat-item"><strong>6</strong><span>Services Offered</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-overlay"></div>
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to Make Your Move?</h2>
+      <p>Drop us a message and we'll respond to all enquiries within 24 hours on business days.</p>
+    </div>
+    <a href="contact.html" class="btn-quote-large">Get A Free Quote</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <div class="nav-logo" style="margin-bottom:1rem;">
+        <div class="logo-icon"><i class="fas fa-truck-moving"></i></div>
+        <div class="logo-text"><span class="logo-main">GODFREY</span><span class="logo-sub">LOGISTICS</span></div>
+      </div>
+      <p>Cape Town's trusted moving and transport specialists. We move your world with precision and care.</p>
+      <div class="footer-socials">
+        <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/27627476413"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="services.html#local">Local Moves</a></li>
+        <li><a href="services.html#longdistance">Long Distance Moves</a></li>
+        <li><a href="services.html#packing">Expert Packing</a></li>
+        <li><a href="services.html#furniture">Furniture Moves</a></li>
+        <li><a href="services.html#cleaning">Cleaning Services</a></li>
+        <li><a href="services.html#transport">Transport Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul class="contact-list">
+        <li><i class="fas fa-phone-alt"></i><a href="tel:0627476413">062 747 6413</a></li>
+        <li><i class="fas fa-phone-alt"></i><a href="tel:0725862815">072 586 2815</a></li>
+        <li><i class="fas fa-envelope"></i><a href="mailto:godfreymlambos@gmail.com">godfreymlambos@gmail.com</a></li>
+        <li><i class="fas fa-map-marker-alt"></i><span>Cape Town, South Africa</span></li>
+        <li><i class="fas fa-clock"></i><span>Mon–Sat: 7AM – 7PM</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2025 Godfrey Logistics. All Rights Reserved.</p></div></div>
+</footer>
+
+<div class="floating-btns">
+  <a href="tel:0627476413" class="float-btn call"><i class="fas fa-phone-alt"></i></a>
+  <a href="https://wa.me/27627476413" class="float-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ---- HAMBURGER ----
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) { e.preventDefault(); toggle.closest('.dropdown').classList.toggle('open'); }
+      });
+    });
+  }
+
+  // ---- CATEGORY FILTER ----
+  const catBtns = document.querySelectorAll('.faq-cat-btn');
+  const faqGroups = document.querySelectorAll('.faq-group');
+
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+
+      // Update buttons
+      catBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Show matching group, hide others
+      faqGroups.forEach(group => {
+        if (group.id === 'faq-' + cat) {
+          group.classList.add('active');
+        } else {
+          group.classList.remove('active');
+          // Close all items in hidden groups
+          group.querySelectorAll('.faq-item.open').forEach(item => item.classList.remove('open'));
+        }
+      });
+    });
+  });
+
+  // ---- ACCORDION ----
+  document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+      const item = question.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+
+      // Close all siblings in this group
+      const group = item.closest('.faq-group');
+      group.querySelectorAll('.faq-item.open').forEach(openItem => openItem.classList.remove('open'));
+
+      // Toggle clicked
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ---- NAVBAR SHADOW ON SCROLL ----
+  const navbar = document.getElementById('navbar');
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      navbar.style.boxShadow = window.scrollY > 30 ? '0 4px 30px rgba(13,27,42,0.15)' : '0 2px 20px rgba(13,27,42,0.1)';
+    });
+  }
+
+});
+</script>
+</body>
+</html>
